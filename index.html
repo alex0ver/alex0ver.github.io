@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Raden ovan talar om för webbläsaren att det här är en modern HTML-sida. -->
+
+<html lang="sv">
+<!-- <html> omsluter HELA sidan. lang="sv" betyder att sidan är på svenska. -->
+
+  <head>
+    <!-- <head> innehåller info OM sidan. Inget här syns på själva sidan. -->
+    <meta charset="UTF-8">
+    <!-- UTF-8 gör att å, ä och ö visas rätt. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Gör att sidan ser bra ut på mobilen också. -->
+    <title>Min hemsida</title>
+    <!-- Texten som syns på fliken i webbläsaren. -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Kopplar ihop sidan med CSS-filen. Utan den här raden används inte style.css. -->
+    <script src="script.js" defer></script>
+    <!-- Kopplar ihop sidan med JavaScript-filen. "defer" betyder: kör koden först när hela sidan har laddats. -->
+  </head>
+
+  <body>
+    <!-- Allt i <body> syns på sidan. -->
+
+    <button id="lage-knapp" aria-label="Byt till mörkt läge">
+      <!-- id="lage-knapp" är knappens unika namn, så att JavaScript kan hitta den. -->
+      <!-- aria-label läses upp av skärmläsare för personer som inte ser skärmen. -->
+
+      <!-- Månen: en vit cirkel (visas i ljust läge) -->
+      <svg class="ikon mane" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" />
+      </svg>
+
+      <!-- Solen: en gul cirkel med strålar (visas i mörkt läge) -->
+      <svg class="ikon sol" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" />
+        <path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" />
+      </svg>
+      <!-- svg är en bild som ritas med kod: circle = cirkel, path = linjer (strålarna). -->
+    </button>
+
+    <header>
+      <h1>Hej, jag heter Ditt Namn 👋</h1>
+      <!-- h1 är den största rubriken. Använd bara en per sida. -->
+      <p>Blivande utvecklare som lär sig bygga hemsidor, appar, spel och AI-agenter.</p>
+      <!-- p står för "paragraph", ett vanligt textstycke. -->
+    </header>
+
+    <main>
+      <!-- <main> är sidans huvudinnehåll. -->
+
+      <section>
+        <h2>Om mig</h2>
+        <!-- h2 är en underrubrik, mindre än h1. -->
+        <p>
+          Jag har precis börjat min resa som programmerare. Den här sidan är
+          det allra första jag har byggt, och jag kommer att bygga ut den
+          allt eftersom jag lär mig mer.
+        </p>
+      </section>
+
+      <section>
+        <h2>Mina mål</h2>
+        <ol>
+          <!-- ol = numrerad lista ("ordered list"). Varje punkt är en <li>. -->
+          <li>Bygga en egen hemsida (pågår!)</li>
+          <li>Göra ett spel, till exempel Snake</li>
+          <li>Bygga en riktig app</li>
+          <li>Skapa en AI-agent</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Det här lär jag mig just nu</h2>
+        <ul>
+          <!-- ul = punktlista utan nummer ("unordered list"). -->
+          <li><strong>HTML</strong> – sidans struktur</li>
+          <li><strong>CSS</strong> – hur sidan ser ut</li>
+          <li><strong>JavaScript</strong> – hur sidan beter sig</li>
+        </ul>
+        <!-- <strong> gör texten fet och markerar att den är viktig. -->
+      </section>
+
+      <section>
+        <h2>Bra sidor jag lär mig från</h2>
+        <ul>
+          <li><a href="https://www.freecodecamp.org" target="_blank">freeCodeCamp</a></li>
+          <li><a href="https://developer.mozilla.org/sv-SE/" target="_blank">MDN Web Docs</a></li>
+          <!-- <a> är en länk. href är adressen. target="_blank" öppnar den i en ny flik. -->
+        </ul>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>© 2026 Ditt Namn</p>
+      <!-- <footer> är sidfoten längst ner. -->
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,224 @@
+/*
+  Det här är en CSS-fil. Den bestämmer hur sidan SER UT.
+  Kommentarer i CSS skrivs mellan snedstreck och stjärnor, som den här.
+
+  En CSS-regel ser ut så här:
+
+    väljare {
+      egenskap: värde;
+    }
+
+  Väljaren säger VAD som ska ändras (t.ex. alla h1-rubriker),
+  och egenskaperna säger HUR det ska se ut.
+*/
+
+
+/* ---------- Färger ----------
+   :root är hela sidan. Här sparar vi våra färger i "variabler"
+   (namn som börjar med --). Då kan vi ändra en färg på ETT ställe
+   och den ändras överallt. Det blir också lätt att göra mörkt läge senare. */
+:root {
+  --bakgrund: #bcbcb7;
+  --kort: #ffffff;
+  --text: #325ff1;
+  --dampad-text: #5b6275;
+  --accent: #4f46e5;       /* lila-blå huvudfärg */
+  --accent-ljus: #eef0ff;
+  --kant: #e3e6ef;
+}
+
+/* ---------- Mörkt läge ----------
+   När JavaScript sätter klassen "mork" på <html> byts variablerna ut
+   mot mörka färger. Allt som använder var(--...) byter färg automatiskt! */
+html.mork {
+  --bakgrund: #0f172a;
+  --kort: #1e293b;
+  --text: #e2e8f0;
+  --dampad-text: #94a3b8;
+  --accent: #a5b4fc;
+  --kant: #334155;
+}
+
+
+/* ---------- Grundinställningar ---------- */
+
+/* * betyder "alla element". box-sizing gör storlekar lättare att räkna med. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;                         /* ta bort webbläsarens standardmarginal */
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;  /* modernt typsnitt */
+  line-height: 1.6;                  /* luft mellan raderna, lättare att läsa */
+  color: var(--text);                /* var(--text) hämtar färgen från variabeln ovan */
+  background: var(--bakgrund);
+}
+
+
+/* ---------- Sidhuvudet (header) ---------- */
+header {
+  /* linear-gradient gör en färgövergång från en färg till en annan */
+  background: linear-gradient(135deg, #200c72, #d9b230);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;               /* inre luft: 80px upptill/nertill, 20px på sidorna */
+}
+
+/* Rubrikdelen i mörkt läge */
+html.mork header {
+  background: linear-gradient(180deg, #0b0533, #6b5512);
+}
+
+header h1 {
+  /* "header h1" betyder: h1-rubriker som ligger INUTI header */
+  margin: 0 0 12px;
+  font-size: 2.6rem;                /* rem = storlek relativt till grundtexten */
+}
+
+header p {
+  margin: 0 auto;
+  max-width: 560px;                 /* hindrar texten från att bli för bred */
+  font-size: 1.15rem;
+  opacity: 0.9;                     /* lite genomskinlig, så den blir mjukare */
+}
+
+
+/* ---------- Huvudinnehållet ---------- */
+main {
+  max-width: 760px;                 /* innehållet blir aldrig bredare än så här */
+  margin: -40px auto 40px;          /* "auto" på sidorna centrerar. -40px drar upp korten över headern */
+  padding: 0 20px;
+}
+
+/* Varje <section> blir ett vitt "kort" */
+section {
+  background: var(--kort);
+  border: 1px solid var(--kant);
+  border-radius: 16px;              /* rundade hörn */
+  padding: 28px 32px;
+  margin-bottom: 20px;              /* luft mellan korten */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);  /* svag skugga */
+}
+
+h2 {
+  margin-top: 0;
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+/* Listor */
+li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Länkar ---------- */
+a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;            /* tar bort understrykningen */
+}
+
+/* :hover betyder "när musen är över". Prova att hovra över länkarna! */
+a:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- Sidfoten ---------- */
+footer {
+  text-align: center;
+  color: var(--dampad-text);
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+
+/* ---------- Mjuk övergång ----------
+   transition gör att färgerna glider över under 0.4 sekunder
+   i stället för att byta direkt. */
+body,
+section {
+  transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+}
+
+
+/* ---------- Knappen för ljust/mörkt läge ---------- */
+#lage-knapp {
+  /* # betyder att vi väljer elementet med id="lage-knapp" */
+  position: fixed;                  /* sitter kvar på samma plats även när man scrollar */
+  top: 16px;                        /* 16px från toppen... */
+  right: 16px;                      /* ...och 16px från högerkanten */
+  z-index: 10;                      /* hamnar ovanpå allt annat */
+
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;              /* fyrkant med runda hörn */
+  border: none;
+  background: #000000;              /* svart bakgrund i ljust läge */
+  cursor: pointer;                  /* muspekaren blir en hand */
+
+  display: flex;                    /* flex + center lägger ikonen exakt i mitten */
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.4s, transform 0.2s;
+}
+
+/* Knappen växer lite när man hovrar över den */
+#lage-knapp:hover {
+  transform: scale(1.08);
+}
+
+/* Ikonernas storlek */
+.ikon {
+  /* . betyder att vi väljer alla element med class="ikon" */
+  width: 30px;
+  height: 30px;
+}
+
+/* Månen: vit fylld cirkel */
+.mane {
+  fill: #ffffff;
+}
+
+/* Solen: gul cirkel och gula strålar. Dold i ljust läge. */
+.sol {
+  display: none;
+  fill: #facc15;
+  stroke: #facc15;                  /* stroke = färgen på linjerna (strålarna) */
+  stroke-width: 2;
+  stroke-linecap: round;            /* runda ändar på strålarna */
+}
+
+/* I mörkt läge: vit knapp, dölj månen, visa solen */
+html.mork #lage-knapp {
+  background: #ffffff;
+}
+
+html.mork .mane {
+  display: none;
+}
+
+html.mork .sol {
+  display: block;
+}
+
+
+/* ---------- Mobilanpassning ----------
+   @media gäller bara när villkoret stämmer.
+   Här: när skärmen är smalare än 600px (t.ex. en mobil). */
+@media (max-width: 600px) {
+  header {
+    padding: 56px 16px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  section {
+    padding: 20px;
+  }
+}
