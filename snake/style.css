@@ -1,0 +1,112 @@
+/* Spelets utseende. Samma färger som rubrikdelen på din hemsida. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;                    /* 100vh = hela skärmens höjd */
+  display: flex;
+  flex-direction: column;               /* lägg allt under varandra... */
+  align-items: center;                  /* ...och centrerat */
+  padding: 24px 16px;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #ffffff;
+  background: linear-gradient(135deg, #200c72, #d9b230);
+}
+
+.tillbaka {
+  align-self: flex-start;               /* den här länken lägger sig till vänster */
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.tillbaka:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 2.4rem;
+}
+
+/* Poängtavlan */
+.poang {
+  display: flex;
+  gap: 32px;                            /* avstånd mellan "Poäng" och "Rekord" */
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* Spelplanen. position: relative gör att meddelanderutan kan läggas OVANPÅ den. */
+.spelplan {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+}
+
+canvas {
+  display: block;
+  width: 100%;                          /* krymper på små skärmar */
+  height: auto;
+  border-radius: 16px;
+  background: #0f172a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  touch-action: none;                   /* hindrar sidan från att scrolla när man sveper */
+}
+
+/* Rutan för start, paus och game over */
+.meddelande {
+  position: absolute;                   /* läggs ovanpå canvas */
+  inset: 0;                             /* fyller hela spelplanen */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.85);   /* mörk och lite genomskinlig */
+}
+
+/* Klassen "dold" gömmer rutan. JavaScript lägger till och tar bort den. */
+.meddelande.dold {
+  display: none;
+}
+
+.meddelande h2 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.meddelande p {
+  margin: 0 0 20px;
+  opacity: 0.85;
+}
+
+.meddelande button {
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #200c72;
+  background: #d9b230;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.meddelande button:hover {
+  transform: scale(1.06);
+}
+
+.instruktion {
+  max-width: 400px;
+  text-align: center;
+  opacity: 0.9;
+}

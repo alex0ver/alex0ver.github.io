@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake – Over</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="tillbaka" href="../">← Tillbaka till hemsidan</a>
+    <!-- "../" betyder "mappen ovanför", alltså din hemsida. -->
+
+    <h1>🐍 Snake</h1>
+
+    <!-- Poängtavlan -->
+    <div class="poang">
+      <div>Poäng: <span id="poang">0</span></div>
+      <div>Rekord: <span id="rekord">0</span></div>
+      <!-- <span> är en liten behållare inuti text. JavaScript ändrar siffrorna via id. -->
+    </div>
+
+    <!-- Spelplanen -->
+    <div class="spelplan">
+      <canvas id="canvas" width="400" height="400"></canvas>
+      <!-- <canvas> är en "rityta" som JavaScript kan måla på, pixel för pixel. -->
+
+      <!-- Rutan som visas ovanpå spelet (start, paus och game over) -->
+      <div id="meddelande" class="meddelande">
+        <h2 id="meddelande-rubrik">Snake</h2>
+        <p id="meddelande-text">Ät maten och väx. Akta väggarna och din egen svans!</p>
+        <button id="start-knapp">Starta</button>
+      </div>
+    </div>
+
+    <p class="instruktion">
+      Styr med <strong>piltangenterna</strong> eller <strong>WASD</strong>.
+      Pausa med <strong>mellanslag</strong>. På mobilen: <strong>svep</strong>.
+    </p>
+  </body>
+</html>
